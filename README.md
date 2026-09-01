@@ -1,0 +1,80 @@
+# Bouton Téléchargements pour le Dock
+
+Un vrai bouton « Téléchargements » dans le Dock de macOS : **un clic ouvre le dossier dans une fenêtre du Finder, un second clic la referme.** Fini la « pile » qui se déploie en grille, où l'on ne peut que cliquer sur un fichier sans pouvoir le sélectionner, le déplacer ou le renommer.
+
+![Aperçu des icônes](icones/apercu-bleu.png) ![](icones/apercu-sombre.png) ![](icones/apercu-nuage.png)
+
+## Le problème
+
+Quand on glisse le dossier Téléchargements dans le Dock, macOS en fait une *pile* (stack). Un clic dessus n'ouvre pas le dossier : il déploie un aperçu (éventail, grille ou liste) dans lequel on ne peut que lancer un élément. Pour sélectionner plusieurs fichiers, les glisser ailleurs ou les renommer, il faut passer par le Finder de toute façon. Et il n'existe aucun réglage pour qu'un clic simple ouvre directement la fenêtre.
+
+## La solution
+
+Une minuscule application macOS, sans interface, qui se met dans le Dock à la place de la pile :
+
+- **1er clic** : ouvre `~/Downloads` dans une fenêtre du Finder, au premier plan.
+- **2e clic** : ferme la ou les fenêtres du Finder qui affichent ce dossier.
+- Pas de rebond de l'icône, pas de fenêtre parasite : l'application se lance, agit, et se termine.
+- Trois icônes au choix : bleue (style système), sombre, nuage.
+
+Ouverture en environ 0,2 s, fermeture en environ 0,25 s (c'est le temps propre du Finder).
+
+## Installation
+
+Testé sur macOS 26 (Tahoe), Apple Silicon. Devrait fonctionner à partir de macOS 12.
+
+```bash
+git clone https://github.com/tristanmf/dock-telechargements.git
+cd dock-telechargements
+./installer.sh
+```
+
+(Sur un Mac qui a déjà le dépôt privé `outils-claude` : `cd ~/outils-claude && git pull && bash dock-telechargements/installer.sh`.)
+
+Pour une autre icône : `./installer.sh sombre` ou `./installer.sh nuage`.
+
+Le script :
+
+1. construit l'application dans `~/Applications/Téléchargements.app` ;
+2. la compile en binaire natif si les outils en ligne de commande d'Apple sont présents (`xcode-select --install`), sinon installe une variante en script, un peu plus lente mais équivalente ;
+3. l'ajoute au Dock et redémarre le Dock.
+
+Il reste deux gestes à faire soi-même :
+
+- **Au premier clic**, macOS demande « Téléchargements souhaite contrôler le Finder » : répondre **Autoriser**. C'est ce qui permet de savoir si la fenêtre est déjà ouverte et de la fermer. En cas de refus, le bouton ouvre toujours le dossier, mais ne le referme plus.
+- **Retirer l'ancienne pile** : clic droit dessus → Options → Supprimer du Dock. Puis glisser la nouvelle icône où l'on veut (à droite près de la Corbeille, par exemple).
+
+## Désinstallation
+
+```bash
+./installer.sh --desinstaller
+```
+
+Supprime l'application et son entrée dans le Dock. L'autorisation accordée dans Réglages Système → Confidentialité et sécurité → Automatisation peut être retirée à la main.
+
+## Comment ça marche
+
+- `source/lanceur.swift` : le programme. Il demande au Finder, en AppleScript, la liste des cibles de ses fenêtres ; si l'une d'elles est le dossier Téléchargements, il la ferme. Sinon il ouvre le dossier par `NSWorkspace`, bien plus rapide qu'un `open` AppleScript.
+- `source/lanceur.sh` : la même logique en script shell + `osascript`, utilisée quand `swiftc` n'est pas disponible.
+- `icones/` : les trois icônes en SVG (source) et en `.icns` (installées). Elles remplissent tout le cadre et n'ont pas d'ombre, sinon macOS 26 les pose sur une tuile blanche.
+- `installer.sh` : construit le bundle, écrit son `Info.plist` (`LSUIElement` pour ne pas apparaître dans le Dock ni rebondir), le signe en local, et modifie la liste `persistent-apps` du Dock.
+
+Quelques pièges rencontrés en chemin, pour qui voudrait adapter :
+
+- Une applet créée avec `osacompile` embarque un catalogue `Assets.car` qui impose l'icône par défaut sur macOS 26 ; un bundle écrit à la main avec `CFBundleIconFile` évite le problème.
+- Dans un programme compilé, la boucle AppleScript `repeat with w in (every Finder window)` ne trouve rien ; il faut récupérer la liste d'abord et itérer par index.
+- Changer le `CFBundleIdentifier` fait redemander l'autorisation Automatisation.
+
+## Adapter à un autre dossier
+
+Dans `source/lanceur.swift` et `source/lanceur.sh`, remplacer `downloadsDirectory` / `path to downloads folder` / `$HOME/Downloads` par le dossier voulu, puis relancer `./installer.sh`.
+
+## Licence
+
+MIT. Fait par Tristan Mendès France avec Claude Code.
+
+---
+
+### In English
+
+A tiny macOS app that replaces the Downloads *stack* in the Dock with a real button: one click opens the folder in a Finder window, a second click closes it. No bounce, no leftover window. Clone, run `./installer.sh` (optionally `sombre` or `nuage` for another icon), allow the app to control Finder when asked, remove the old stack from the Dock. `./installer.sh --desinstaller` removes everything. MIT licensed.

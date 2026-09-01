@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3F4B"/><stop offset="1" stop-color="#15171C"/></linearGradient>
+ <linearGradient id="ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#22C55E"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#22C55E" flood-opacity="0.55"/></filter></defs>
+ <rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
+ <path d="M270 600 v120 a40 40 0 0 0 40 40 h404 a40 40 0 0 0 40 -40 v-120" fill="none" stroke="#E5E7EB" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M512 270 V600 M392 470 L512 600 L632 470" fill="none" stroke="url(#ac)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+</svg>
