@@ -1,5 +1,11 @@
 # Bouton Téléchargements pour le Dock
 
+![macOS 12+](https://img.shields.io/badge/macOS-12%2B%20(test%C3%A9%2026)-111111?logo=apple&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-natif-F05138?logo=swift&logoColor=white)
+![Installation en une commande](https://img.shields.io/badge/installation-une%20commande-2EA043)
+![Construit avec Claude](https://img.shields.io/badge/construit%20avec-Claude-8A5CF6)
+![Licence MIT](https://img.shields.io/badge/licence-MIT-0A7BBB)
+
 Un vrai bouton « Téléchargements » dans le Dock de macOS : **un clic ouvre le dossier dans une fenêtre du Finder, un second clic la referme.** Fini la « pile » qui se déploie en grille, où l'on ne peut que cliquer sur un fichier sans pouvoir le sélectionner, le déplacer ou le renommer.
 
 ![Démo : la pile qui se déploie, puis le bouton qui ouvre et referme la fenêtre](demo/demo.gif)
@@ -7,6 +13,10 @@ Un vrai bouton « Téléchargements » dans le Dock de macOS : **un clic ouvre l
 *Avant : la pile se déploie en éventail. Après : un clic ouvre la fenêtre, un clic la referme.*
 
 Trois icônes au choix : ![bleue](icones/apercu-bleu.png) ![sombre](icones/apercu-sombre.png) ![nuage](icones/apercu-nuage.png)
+
+Créé par **[Tristan Mendès France](https://tristan.pro)**, qui en avait assez de la pile du Dock, et publié en open source. **Point important : je ne suis pas développeur.** Je n'ai pas écrit ce code à la main : j'ai **décrit mon agacement à une IA** ([Claude Code](https://claude.com/claude-code)) un soir, et elle a écrit, testé et corrigé l'outil au fil de mes retours, pièges de macOS 26 compris. Ce dépôt est autant un outil qu'une petite démonstration : on peut se fabriquer ce qui manque en le racontant.
+
+---
 
 ## Le problème
 
@@ -32,8 +42,6 @@ git clone https://github.com/tristanmf/dock-telechargements.git
 cd dock-telechargements
 ./installer.sh
 ```
-
-(Sur un Mac qui a déjà le dépôt privé `outils-claude` : `cd ~/outils-claude && git pull && bash dock-telechargements/installer.sh`.)
 
 Pour une autre icône : `./installer.sh sombre` ou `./installer.sh nuage`.
 
@@ -75,7 +83,7 @@ Dans `source/lanceur.swift` et `source/lanceur.sh`, remplacer `downloadsDirector
 
 ## Licence
 
-MIT. Fait par Tristan Mendès France avec Claude Code.
+MIT. Fait par Tristan Mendès France avec Claude Code. Les retours et améliorations sont bienvenus dans les issues.
 
 ---
 
