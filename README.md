@@ -2,7 +2,11 @@
 
 Un vrai bouton « Téléchargements » dans le Dock de macOS : **un clic ouvre le dossier dans une fenêtre du Finder, un second clic la referme.** Fini la « pile » qui se déploie en grille, où l'on ne peut que cliquer sur un fichier sans pouvoir le sélectionner, le déplacer ou le renommer.
 
-![Aperçu des icônes](icones/apercu-bleu.png) ![](icones/apercu-sombre.png) ![](icones/apercu-nuage.png)
+![Démo : la pile qui se déploie, puis le bouton qui ouvre et referme la fenêtre](demo/demo.gif)
+
+*Avant : la pile se déploie en éventail. Après : un clic ouvre la fenêtre, un clic la referme.*
+
+Trois icônes au choix : ![bleue](icones/apercu-bleu.png) ![sombre](icones/apercu-sombre.png) ![nuage](icones/apercu-nuage.png)
 
 ## Le problème
 
