@@ -26,7 +26,11 @@ retirer_du_dock() {
   rm -f "$tmp"
 }
 
+# L'application reste ouverte en arrière-plan : la quitter avant de la remplacer ou de la retirer.
+quitter() { pkill -u "$(id -u)" -x Telechargements 2>/dev/null || true; }
+
 if [ "$ICONE" = "--desinstaller" ]; then
+  quitter
   retirer_du_dock
   rm -rf "$APP"
   killall Dock 2>/dev/null || true
@@ -37,6 +41,7 @@ fi
 case "$ICONE" in bleu|sombre|nuage) ;; *) echo "Icône inconnue : $ICONE (choix : bleu, sombre, nuage)"; exit 1;; esac
 
 echo "→ Construction de l'application…"
+quitter
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$ICI/icones/$ICONE.icns" "$APP/Contents/Resources/applet.icns"

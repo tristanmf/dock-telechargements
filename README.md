@@ -6,7 +6,7 @@
 ![Construit avec Claude](https://img.shields.io/badge/construit%20avec-Claude-8A5CF6)
 ![Licence MIT](https://img.shields.io/badge/licence-MIT-0A7BBB)
 
-Un vrai bouton « Téléchargements » dans le Dock de macOS : **un clic ouvre le dossier dans une fenêtre du Finder, un second clic la referme.** Fini la « pile » qui se déploie en grille, où l'on ne peut que cliquer sur un fichier sans pouvoir le sélectionner, le déplacer ou le renommer.
+Un vrai bouton « Téléchargements » dans le Dock de macOS : **un clic ouvre le dossier dans une fenêtre du Finder, toujours au premier plan ; un second clic la referme.** Fini la « pile » qui se déploie en grille, où l'on ne peut que cliquer sur un fichier sans pouvoir le sélectionner, le déplacer ou le renommer.
 
 ![Démo : la pile qui se déploie, puis le bouton qui ouvre et referme la fenêtre](demo/demo.gif)
 
@@ -27,11 +27,12 @@ Quand on glisse le dossier Téléchargements dans le Dock, macOS en fait une *pi
 Une minuscule application macOS, sans interface, qui se met dans le Dock à la place de la pile :
 
 - **1er clic** : ouvre `~/Downloads` dans une fenêtre du Finder, au premier plan.
-- **2e clic** : ferme la ou les fenêtres du Finder qui affichent ce dossier.
-- Pas de rebond de l'icône, pas de fenêtre parasite : l'application se lance, agit, et se termine.
+- **Fenêtre cachée derrière une autre, ou réduite** : le clic la ramène devant.
+- **Fenêtre déjà tout devant** : le clic la ferme. Un double-clic par réflexe ne la referme pas.
+- Pas de rebond de l'icône, pas de fenêtre parasite. Après le premier clic, l'application reste ouverte, invisible (environ 30 Mo de mémoire), pour répondre plus vite aux suivants.
 - Trois icônes au choix : bleue (style système), sombre, nuage.
 
-Ouverture en environ 0,2 s, fermeture en environ 0,25 s (c'est le temps propre du Finder).
+Mesuré sur un Mac mini (macOS 27) : fenêtre devant en 0,35 s environ, fermée en 0,45 s environ, animation du Finder comprise.
 
 ## Installation
 
@@ -66,7 +67,7 @@ Supprime l'application et son entrée dans le Dock. L'autorisation accordée dan
 
 ## Comment ça marche
 
-- `source/lanceur.swift` : le programme. Il demande au Finder, en AppleScript, la liste des cibles de ses fenêtres ; si l'une d'elles est le dossier Téléchargements, il la ferme. Sinon il ouvre le dossier par `NSWorkspace`, bien plus rapide qu'un `open` AppleScript.
+- `source/lanceur.swift` : le programme. Il regarde quelle fenêtre est tout devant à l'écran ; si c'est celle du dossier Téléchargements, il la ferme par AppleScript. Sinon il l'ouvre, ou la ramène devant, par `NSWorkspace`, bien plus rapide qu'un `open` AppleScript.
 - `source/lanceur.sh` : la même logique en script shell + `osascript`, utilisée quand `swiftc` n'est pas disponible.
 - `icones/` : les trois icônes en SVG (source) et en `.icns` (installées). Elles remplissent tout le cadre et n'ont pas d'ombre, sinon macOS 26 les pose sur une tuile blanche.
 - `installer.sh` : construit le bundle, écrit son `Info.plist` (`LSUIElement` pour ne pas apparaître dans le Dock ni rebondir), le signe en local, et modifie la liste `persistent-apps` du Dock.
@@ -89,4 +90,4 @@ MIT. Fait par Tristan Mendès France avec Claude Code. Les retours et améliorat
 
 ### In English
 
-A tiny macOS app that replaces the Downloads *stack* in the Dock with a real button: one click opens the folder in a Finder window, a second click closes it. No bounce, no leftover window. Clone, run `./installer.sh` (optionally `sombre` or `nuage` for another icon), allow the app to control Finder when asked, remove the old stack from the Dock. `./installer.sh --desinstaller` removes everything. MIT licensed.
+A tiny macOS app that replaces the Downloads *stack* in the Dock with a real button: one click opens the folder in a Finder window (or brings it back to the front), a second click closes it. No bounce, no leftover window. Clone, run `./installer.sh` (optionally `sombre` or `nuage` for another icon), allow the app to control Finder when asked, remove the old stack from the Dock. `./installer.sh --desinstaller` removes everything. MIT licensed.
